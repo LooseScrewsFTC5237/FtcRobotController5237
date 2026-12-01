@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.teleop;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.message.redux.StopOpMode;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -39,7 +40,7 @@ public class BioBuzzNoPodsTeleop extends OpMode {
     private double lockedOn = 1; // TODO change this number
     private double rx;
     private double driveSpeed = 0;
-    private double driveSpeedFast = 0.95;
+    private double driveSpeedFast = 1.1;
     private double driveSpeedSlow = 0.4;
     private double driveSpeedNormal = 0.8;
     public static double turnSpeed = 0.5;
@@ -105,7 +106,7 @@ public class BioBuzzNoPodsTeleop extends OpMode {
                 RevHubOrientationOnRobot(logoDirection, usbDirection);
         imu.initialize(new IMU.Parameters(orientationOnRobot));
 
-
+        lights.lightStripTest();
 
 
 }
@@ -127,6 +128,13 @@ public class BioBuzzNoPodsTeleop extends OpMode {
           if (Math.abs(bearing) < autoAimThreshold && (Math.abs(bearing) > 0.01)) {
             lights.turnRightLockedOnLightOn(0.416);
             lights.turnLeftLockedOnLightOn(0.416);
+            if (gamepad1.right_trigger > 0){
+                feederSubsystem.runIndexerForward();
+                intakeSubsystem.runIntakeForward();
+
+            }
+
+
           } else if (Math.abs(bearing) > autoAimThreshold){
             lights.turnRightLockedOnLightOn(0.28);
             lights.turnLeftLockedOnLightOn(0.28);
@@ -201,7 +209,7 @@ public class BioBuzzNoPodsTeleop extends OpMode {
         if(gamepad2.left_trigger > 0){
             feederSubsystem.runIndexerReverse();
             beamBrakeSubsystem.Reset();
-        } else if (gamepad2.right_bumper){
+        } else if (gamepad2.right_bumper || gamepad1.right_trigger > 0){
             feederSubsystem.runIndexerForward();
             beamBrakeSubsystem.Reset();
         } else {
@@ -219,10 +227,10 @@ public class BioBuzzNoPodsTeleop extends OpMode {
         // endregion
 
         // region switch Alliance; default is "RED"
-        if (gamepad1.xWasPressed()){
+        if (gamepad2.xWasPressed()){
             alliance = Alliance.BLUE;
         }
-        if (gamepad1.bWasPressed()){
+        if (gamepad2.bWasPressed()){
             alliance = Alliance.RED;
         }
         // endregion

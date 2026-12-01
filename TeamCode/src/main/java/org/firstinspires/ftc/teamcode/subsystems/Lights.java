@@ -15,33 +15,57 @@ import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.Prism.Color;
+import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver;
+import org.firstinspires.ftc.teamcode.Prism.PrismAnimations;
+
+
 @Disabled
 public class Lights {
     private Servo leftLockedOnLight; // not a servo it's a light
     private Servo rightLockedOnLight; // also not a servo it's a light
-//    private RevBlinkinLedDriver LightStrip;
+    GoBildaPrismDriver prism;
+
+    PrismAnimations.Solid solid = new PrismAnimations.Solid(Color.GREEN);
+    PrismAnimations.RainbowSnakes rainbowSnakes = new PrismAnimations.RainbowSnakes();
+
+    PrismAnimations.Snakes snakes = new PrismAnimations.Snakes();
+
 
     private double lightChange = 0;
     private boolean fadingUp = true;
 
     public Lights(HardwareMap hwMap) {
-        leftLockedOnLight = hwMap.get(Servo.class,"LeftLockedOnLight");
-        rightLockedOnLight = hwMap.get(Servo.class,"RightLockedOnLight");
-//        LightStrip = hwMap.get(RevBlinkinLedDriver.class, "test light strip");
+        leftLockedOnLight = hwMap.get(Servo.class, "LeftLockedOnLight");
+        rightLockedOnLight = hwMap.get(Servo.class, "RightLockedOnLight");
+        prism = hwMap.get(GoBildaPrismDriver.class, "prism");
+
+        solid.setBrightness(50);
+        solid.setStartIndex(0);
+        solid.setStopIndex(12);
+
+        rainbowSnakes.setNumberOfSnakes(2);
+        rainbowSnakes.setSnakeLength(3);
+        rainbowSnakes.setSpacingBetween(6);
+        rainbowSnakes.setSpeed(0.5f);
+        
+
+        snakes.setColors(Color.GREEN);
+
     }
 
-    public void fadeLight(){
+    public void fadeLight() {
 
-        if (lightChange >= 0.055){
+        if (lightChange >= 0.055) {
             fadingUp = false;
-        } else if (lightChange <= 0){
+        } else if (lightChange <= 0) {
             fadingUp = true;
         }
 
-        if (fadingUp){
+        if (fadingUp) {
             lightChange = lightChange + 0.01;
         } else {
-            lightChange = - 0.01;
+            lightChange = -0.01;
         }
 
     }
@@ -54,18 +78,15 @@ public class Lights {
         rightLockedOnLight.setPosition(color + lightChange);
     }
 
-//    public void turnLightStripOn(int color) {
-//        if (color == 1) {
-//            LightStrip.setPattern(COLOR_WAVES_OCEAN_PALETTE);
-//        } else if (color == 2) {
-//            LightStrip.setPattern(COLOR_WAVES_FOREST_PALETTE);
-//        } else if (color == 3) {
-//            LightStrip.setPattern(COLOR_WAVES_LAVA_PALETTE);
-//        } else if (color == 4){
-//            LightStrip.setPattern(COLOR_WAVES_PARTY_PALETTE);
-//        } else if (color == 5) {
-//            LightStrip.setPattern(COLOR_WAVES_RAINBOW_PALETTE);
-//        }
-//    }
+    public void lightStripTest() {
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, solid);
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_1,rainbowSnakes);
+    }
 
+    public void
+
+    public void turnOf() {
+        prism.clearAllAnimations();
+    }
 }
+
