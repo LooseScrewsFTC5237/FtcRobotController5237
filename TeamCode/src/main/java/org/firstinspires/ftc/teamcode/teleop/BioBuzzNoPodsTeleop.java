@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Alliance;
+import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver;
 import org.firstinspires.ftc.teamcode.archive.GoBildaPinpointDriver;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBrakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.CameraTrackingSubsystems;
@@ -33,7 +34,6 @@ public class BioBuzzNoPodsTeleop extends OpMode {
     private BeamBrakeSubsystem beamBrakeSubsystem;
     private CameraTrackingSubsystems cameraTrackingSubsystems;
     private DepollenaterSubsystem depollenaterSubsystem;
-
     private Lights lights;
     private IMU imu;
 
@@ -62,6 +62,9 @@ public class BioBuzzNoPodsTeleop extends OpMode {
 
 
     private double headingOffset = 0;
+    private int activeColor = 1;
+    private boolean rumbleFlag = false;
+
 
     private Alliance alliance = Alliance.RED;
     // endregion
@@ -106,7 +109,7 @@ public class BioBuzzNoPodsTeleop extends OpMode {
                 RevHubOrientationOnRobot(logoDirection, usbDirection);
         imu.initialize(new IMU.Parameters(orientationOnRobot));
 
-        lights.lightStripTest();
+        lights.looseScrewsGreen();
 
 
 }
@@ -115,7 +118,15 @@ public class BioBuzzNoPodsTeleop extends OpMode {
     public void loop() {
 
         // region Beam break code
-        beamBrakeSubsystem.Status();
+        if (beamBrakeSubsystem.Status() && !rumbleFlag){
+            gamepad2.rumble(1, 1, 500);
+            gamepad1.rumble(1, 1, 500);
+            rumbleFlag = true;
+        }
+
+        if (!beamBrakeSubsystem.Status()){
+            rumbleFlag = false;
+        }
         // endregion
 
         // region Shooter code
@@ -227,13 +238,34 @@ public class BioBuzzNoPodsTeleop extends OpMode {
         // endregion
 
         // region switch Alliance; default is "RED"
-        if (gamepad2.xWasPressed()){
+        if (gamepad2.x){
             alliance = Alliance.BLUE;
         }
-        if (gamepad2.bWasPressed()){
+        if (gamepad2.b){
             alliance = Alliance.RED;
         }
         // endregion
+
+        //region light strip
+        if (gamepad2.x && activeColor != 2){
+            lights.blueAliance();
+            activeColor = 2;
+        } else if (gamepad2.b && activeColor != 3) {
+            lights.redAliance();
+            activeColor = 3;
+        } else if (activeColor != 1 && !gamepad2.x && !gamepad2.b) {
+            lights.looseScrewsGreen();
+            activeColor = 1;
+        }
+
+
+        //endregion
+
         telemetry.addData("alliance", alliance);
+    }
+
+    @Override
+    public void stop() {
+        lights.turnOf();
     }
 }

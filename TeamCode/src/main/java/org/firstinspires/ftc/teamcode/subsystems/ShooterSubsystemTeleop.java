@@ -17,11 +17,11 @@ public class ShooterSubsystemTeleop {
 
     public static double realShooterSpeed = 0;
 
-    public static double P = 150;
+    public static double P = 50;
     public static double I = 0;
     public static double D = 0;
 
-    public static double F = 13.65;
+    public static double F = 13.25;
 
     public static boolean UPDATE_FLYWHEEL_PID = false;
 
