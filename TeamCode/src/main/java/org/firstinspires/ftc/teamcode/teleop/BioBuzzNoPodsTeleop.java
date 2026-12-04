@@ -173,8 +173,8 @@ public class BioBuzzNoPodsTeleop extends OpMode {
         }
 
 
-        double y = gamepad1.left_stick_y;
-        double x = gamepad1.left_stick_x * 1.1;
+        double y = gamepad1.left_stick_y * 1.1;
+        double x = gamepad1.left_stick_x;
 
         if (gamepad1.right_trigger > 0 && cameraTrackingSubsystems.seeApirltag(alliance) && Math.abs(bearing) > autoAimThreshold){
             rx = (-bearing * autoAimMultuplyer) + autoAimK * bearing / Math.abs(bearing);
@@ -206,7 +206,9 @@ public class BioBuzzNoPodsTeleop extends OpMode {
         // endregion
 
         // region Intake code
-        if ((gamepad2.right_trigger > 0 || gamepad2.right_bumper) & !beamBrakeSubsystem.Status()) {
+        if ((gamepad2.right_bumper || (gamepad1.right_trigger > 0 && Math.abs(bearing) < autoAimThreshold && cameraTrackingSubsystems.seeApirltag(alliance)))) {
+            intakeSubsystem.runIntakeHalfPower();
+        } else if (gamepad2.right_trigger > 0) {
             intakeSubsystem.runIntakeForward();
         } else if (gamepad2.left_trigger > 0) {
             intakeSubsystem.runIntakeReverse();
@@ -220,7 +222,7 @@ public class BioBuzzNoPodsTeleop extends OpMode {
         if(gamepad2.left_trigger > 0){
             feederSubsystem.runIndexerReverse();
             beamBrakeSubsystem.Reset();
-        } else if (gamepad2.right_bumper || gamepad1.right_trigger > 0){
+        } else if (gamepad2.right_bumper || (gamepad1.right_trigger > 0 && Math.abs(bearing) < autoAimThreshold && cameraTrackingSubsystems.seeApirltag(alliance))){
             feederSubsystem.runIndexerForward();
             beamBrakeSubsystem.Reset();
         } else {

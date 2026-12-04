@@ -28,6 +28,11 @@ public class IntakeSubsystem {
         rightIntakeMotor.setPower(1);
     }
 
+    public void runIntakeHalfPower(){
+        leftIntakeMotor.setPower(0.5);
+        rightIntakeMotor.setPower(0.5);
+    }
+
     public void runIntakeReverse(){
         leftIntakeMotor.setPower(-1);
         rightIntakeMotor.setPower(-1);

@@ -36,6 +36,7 @@ public class AnotherCameraTest extends LinearOpMode {
     private double feederOnTime = 3.5;
     private boolean seeAprilTag = false;
     private boolean inLoop = true;
+    private double loopTime = 3001;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -71,8 +72,9 @@ public class AnotherCameraTest extends LinearOpMode {
         drive.localizer.setPose(GARDEN_BEGIN_POSE);
 
         seeAprilTag = cameraTrackingSubsystems.seeApirltag(Alliance.BLUE);
+        lights.looseScrewsGreen();
 
-        while (inLoop) {
+        while (loopTime > 0) {
             if (seeAprilTag) {
                 Actions.runBlocking(
                         drive.actionBuilder(beginPose)
@@ -93,8 +95,10 @@ public class AnotherCameraTest extends LinearOpMode {
                                 .build()
                 );
             }
+            loopTime--;
+            sleep(100);
             if (isStopRequested()){
-                inLoop = false;
+                lights.turnOf();
             }
         }
 

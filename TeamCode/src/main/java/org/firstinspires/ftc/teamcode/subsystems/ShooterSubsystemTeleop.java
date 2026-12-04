@@ -12,8 +12,8 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 @Config
 public class ShooterSubsystemTeleop {
 
-    public static double shooterSpeed = 1280;
-    public static double shooterSpeedDefault = 1280;
+    public static double shooterSpeed = 1450;
+    public static double shooterSpeedDefault = 1450;
 
     public static double realShooterSpeed = 0;
 
@@ -56,7 +56,7 @@ public class ShooterSubsystemTeleop {
         if(vision!=null){
             Double range = vision.gettargetrange();
             if (range != null) {
-                shooterSpeed = (13.46978 * range) + 621.12854;
+                shooterSpeed = (14.163 * range) + 673.10573;
             } else {
                 shooterSpeed = shooterSpeedDefault;
             }

@@ -16,6 +16,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Prism.Color;
+import org.firstinspires.ftc.teamcode.Prism.Direction;
 import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver;
 import org.firstinspires.ftc.teamcode.Prism.PrismAnimations;
 
@@ -28,10 +29,9 @@ public class Lights {
 
     PrismAnimations.Solid blue = new PrismAnimations.Solid(Color.BLUE);
     PrismAnimations.Solid red = new PrismAnimations.Solid(Color.RED);
-
     PrismAnimations.RainbowSnakes looseScrewsGreen = new PrismAnimations.RainbowSnakes();
-
     PrismAnimations.Sparkle sparkle = new PrismAnimations.Sparkle();
+    PrismAnimations.Pulse pulse = new PrismAnimations.Pulse();
     PrismAnimations.Snakes snakes = new PrismAnimations.Snakes();
 
     private double lightChange = 0;
@@ -56,11 +56,15 @@ public class Lights {
         looseScrewsGreen.setSpeed(0.3f);
         looseScrewsGreen.setStartHue(50);
         looseScrewsGreen.setStopHue(120);
+        looseScrewsGreen.setDirection(Direction.Forward);
         looseScrewsGreen.setBackgroundColor(Color.TRANSPARENT);
 
         sparkle.setPrimaryColor(Color.WHITE);
         sparkle.setSecondaryColor(Color.TRANSPARENT);
         sparkle.setSparkleProbability(10);
+
+        pulse.setPrimaryColor(Color.GREEN);
+        pulse.setSecondaryColor(Color.TRANSPARENT);
 
 
         snakes.setColors(new Color(11, 125, 95));
@@ -97,6 +101,7 @@ public class Lights {
         prism.clearAllAnimations();
         prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0,looseScrewsGreen);
         prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_1,sparkle);
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_2,pulse);
     }
 
     public void blueAliance() {
