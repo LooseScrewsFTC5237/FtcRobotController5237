@@ -32,6 +32,7 @@ public class Lights {
     PrismAnimations.RainbowSnakes looseScrewsGreen = new PrismAnimations.RainbowSnakes();
     PrismAnimations.Sparkle sparkle = new PrismAnimations.Sparkle();
     PrismAnimations.Pulse pulse = new PrismAnimations.Pulse();
+    PrismAnimations.DroidScan droidScan = new PrismAnimations.DroidScan();
     PrismAnimations.Snakes snakes = new PrismAnimations.Snakes();
 
     private double lightChange = 0;
@@ -65,6 +66,14 @@ public class Lights {
 
         pulse.setPrimaryColor(Color.GREEN);
         pulse.setSecondaryColor(Color.TRANSPARENT);
+        pulse.setPeriod(550);
+
+        droidScan.setPrimaryColor(Color.CYAN);
+        droidScan.setSecondaryColor(Color.TRANSPARENT);
+        droidScan.setDroidScanStyle(PrismAnimations.DroidScan.DroidScanStyle.BACK_TAIL);
+        droidScan.setEyeWidth(5);
+        droidScan.setTrailWidth(5);
+        droidScan.setSpeed(0.7F);
 
 
         snakes.setColors(new Color(11, 125, 95));
@@ -100,8 +109,9 @@ public class Lights {
     public void looseScrewsGreen() {
         prism.clearAllAnimations();
         prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0,looseScrewsGreen);
-        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_1,sparkle);
-        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_2,pulse);
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_2,sparkle);
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_1,pulse);
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_3,droidScan);
     }
 
     public void blueAliance() {

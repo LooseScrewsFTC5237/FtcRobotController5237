@@ -71,8 +71,8 @@ public class AnotherCameraTest extends LinearOpMode {
 
         drive.localizer.setPose(GARDEN_BEGIN_POSE);
 
-        seeAprilTag = cameraTrackingSubsystems.seeApirltag(Alliance.BLUE);
-        lights.looseScrewsGreen();
+
+        //lights.looseScrewsGreen();
 
         while (loopTime > 0) {
             if (seeAprilTag) {
@@ -81,7 +81,6 @@ public class AnotherCameraTest extends LinearOpMode {
                                 //region block 1
                                 .stopAndAdd(() -> lights.turnLeftLockedOnLightOn(0.611))
                                 .stopAndAdd(() -> lights.turnRightLockedOnLightOn(0.611))
-                                .stopAndAdd(() -> lights.fadeLight())
                                 // endregion
                                 .build()
                 );
@@ -89,16 +88,18 @@ public class AnotherCameraTest extends LinearOpMode {
                 Actions.runBlocking(
                         drive.actionBuilder(beginPose)
                                 //region block 1
-                                .stopAndAdd(() -> lights.turnLeftLockedOnLightOn(0.278))
-                                .stopAndAdd(() -> lights.turnRightLockedOnLightOn(0.278))
+                                .stopAndAdd(() -> lights.turnLeftLockedOnLightOn(0.28))
+                                .stopAndAdd(() -> lights.turnRightLockedOnLightOn(0.28))
                                 // endregion
                                 .build()
                 );
             }
             loopTime--;
+            seeAprilTag = cameraTrackingSubsystems.seeApirltag(Alliance.BLUE);
             sleep(100);
             if (isStopRequested()){
                 lights.turnOf();
+                loopTime = 0;
             }
         }
 

@@ -26,6 +26,7 @@ import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.RaceAction;
 import com.acmerobotics.roadrunner.ftc.Actions;
+import com.arcrobotics.ftclib.util.Timing;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -40,6 +41,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Lights;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystemAuto;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystemTeleop;
 
+import java.util.Timer;
+
 @Config
 @Autonomous
 public class LoadingSideAutoRed extends LinearOpMode {
@@ -52,9 +55,12 @@ public class LoadingSideAutoRed extends LinearOpMode {
     private DepollenaterSubsystem depollenaterSubsystem;
     private CameraTrackingSubsystems cameraTrackingSubsystems;
     private Lights lights;
+    private Timing.Timer timer = new Timing.Timer(10);
 
     private double feederOnTime = 3;
     private double feederOnTime_2 = 4;
+    private boolean seeAprilTag = false;
+    private boolean cameraFlag = false;
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -87,15 +93,44 @@ public class LoadingSideAutoRed extends LinearOpMode {
 
         waitForStart();
 
+        timer.start();
+
         drive.localizer.setPose(LOADING_BEGIN_POSE);
 
         // 1. Setup shooter & intake
         Actions.runBlocking(
                 drive.actionBuilder(beginPose)
                         .stopAndAdd(() -> shooterSubsystem.runShooter())
-                        .waitSeconds(feederOnTime)
                         .build()
         );
+
+        while (!timer.done() && !cameraFlag) {
+            if (seeAprilTag) {
+                Actions.runBlocking(
+                        drive.actionBuilder(beginPose)
+                                .stopAndAdd(() -> lights.turnLeftLockedOnLightOn(0.611))
+                                .stopAndAdd(() -> lights.turnRightLockedOnLightOn(0.611))
+                                .stopAndAdd(() -> feederSubsystem.runIndexerForward()) // shoot
+                                .stopAndAdd(() -> intakeSubsystem.runIntakeForward())
+                                .waitSeconds(feederOnTime)
+                                .stopAndAdd(() -> intakeSubsystem.stopIntake())
+                                .stopAndAdd(() -> feederSubsystem.stopIndexer()) // stop shooting
+                                .build()
+                );
+                cameraFlag = true;
+            } else {
+                Actions.runBlocking(
+                        drive.actionBuilder(beginPose)
+                                .stopAndAdd(() -> lights.turnLeftLockedOnLightOn(0.28))
+                                .stopAndAdd(() -> lights.turnRightLockedOnLightOn(0.28))
+                                .build()
+                );
+            }
+            seeAprilTag = cameraTrackingSubsystems.seeApirltag(Alliance.RED);
+            if (isStopRequested()) {
+                lights.turnOf();
+            }
+        }
 
 //// 2. Exit as soon as tag is seen OR 5s passes
 //        Actions.runBlocking(
@@ -108,12 +143,8 @@ public class LoadingSideAutoRed extends LinearOpMode {
             drive.actionBuilder(beginPose)
                 // region block 1
 
-                .waitSeconds(9)
-                .stopAndAdd(() -> feederSubsystem.runIndexerForward()) // shoot
-                .stopAndAdd(() -> intakeSubsystem.runIntakeForward())
-                .waitSeconds(feederOnTime)
-                .stopAndAdd(() -> intakeSubsystem.stopIntake())
-                .stopAndAdd(() -> feederSubsystem.stopIndexer()) // stop shooting
+
+
                 .splineToLinearHeading(LOADING_FLOWER_APPROACH_POSE, TO_BOTTOM)
                 .stopAndAdd(() -> depollenaterSubsystem.DepollenaterDown())
                 .waitSeconds(0.3)
