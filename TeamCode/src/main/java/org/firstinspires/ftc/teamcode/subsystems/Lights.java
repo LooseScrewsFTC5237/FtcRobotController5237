@@ -150,5 +150,9 @@ public class Lights {
     public void turnOf() {
         prism.clearAllAnimations();
     }
+
+    public void saveAnamationTo0() {
+        prism.saveCurrentAnimationsToArtboard(GoBildaPrismDriver.Artboard.ARTBOARD_0);
+    }
 }
 

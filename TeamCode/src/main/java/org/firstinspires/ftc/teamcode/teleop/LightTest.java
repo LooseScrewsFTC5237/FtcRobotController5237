@@ -45,6 +45,10 @@ public class LightTest extends OpMode {
 
         lights.looseScrewsGreen();
 
+        if (gamepad1.a){
+            lights.saveAnamationTo0();
+        }
+
 
 }
 

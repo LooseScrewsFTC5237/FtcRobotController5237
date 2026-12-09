@@ -191,14 +191,18 @@ public class BioBuzzNoPodsTeleop extends OpMode {
         theta = rawHeading;
 
         double robotHeading = rawHeading - headingOffset;
+        double delta = Math.abs(pretheta) - Math.abs(theta);
 
-        if (pretheta - theta > Math.toRadians(90)){
-            theta = theta + Math.toRadians(180);
-            lights.yellowLight();
-        } else if (pretheta - theta < Math.toRadians(90) && pretheta - theta > Math.toRadians(30)){
-            lights.purpleLight();
-            theta = theta - Math.toRadians(180);
+        if (Math.abs(delta) > Math.toRadians(90)){
+          //  theta = theta + Math.toRadians(180);
+            if (delta > 0){
+                theta = theta + Math.toRadians(180);
+            } else{
+                theta = theta - Math.toRadians(180);
+            }
         }
+        telemetry.addData("pretheta", pretheta);
+        telemetry.addData("theta", theta);
 
         double rotX = x * Math.cos(theta) - y * Math.sin(theta);
         double rotY = x * Math.sin(-theta) - y * Math.cos(-theta);
