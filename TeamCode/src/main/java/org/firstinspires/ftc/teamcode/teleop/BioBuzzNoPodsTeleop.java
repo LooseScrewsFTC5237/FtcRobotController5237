@@ -65,6 +65,8 @@ public class BioBuzzNoPodsTeleop extends OpMode {
     private int activeColor = 1;
     private boolean rumbleFlag = false;
 
+    private double pretheta;
+    private double theta;
 
     private Alliance alliance = Alliance.RED;
     // endregion
@@ -163,6 +165,7 @@ public class BioBuzzNoPodsTeleop extends OpMode {
         if (gamepad1.y){
             imu.resetYaw();
         }
+        pretheta = theta;
 
         if (gamepad1.left_bumper) {
             driveSpeed = driveSpeedSlow;
@@ -185,11 +188,20 @@ public class BioBuzzNoPodsTeleop extends OpMode {
         telemetry.addData("Camera P", -bearing);
 
         double rawHeading = AngleUnit.normalizeRadians(imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
+        theta = rawHeading;
 
         double robotHeading = rawHeading - headingOffset;
 
-        double rotX = x * Math.cos(robotHeading) - y * Math.sin(robotHeading);
-        double rotY = x * Math.sin(-robotHeading) - y * Math.cos(-robotHeading);
+        if (pretheta - theta > Math.toRadians(90)){
+            theta = theta + Math.toRadians(180);
+            lights.yellowLight();
+        } else if (pretheta - theta < Math.toRadians(90) && pretheta - theta > Math.toRadians(30)){
+            lights.purpleLight();
+            theta = theta - Math.toRadians(180);
+        }
+
+        double rotX = x * Math.cos(theta) - y * Math.sin(theta);
+        double rotY = x * Math.sin(-theta) - y * Math.cos(-theta);
 
         double denominator = Math.max(Math.abs(rotY) + Math.abs(rotX) + Math.abs(rx), 1);
         double frontLeftPower = (rotY + rotX + rx) / denominator;

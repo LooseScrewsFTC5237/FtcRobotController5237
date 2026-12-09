@@ -55,7 +55,7 @@ public class LoadingSideAutoRed extends LinearOpMode {
     private DepollenaterSubsystem depollenaterSubsystem;
     private CameraTrackingSubsystems cameraTrackingSubsystems;
     private Lights lights;
-    private Timing.Timer timer = new Timing.Timer(10);
+    private Timing.Timer timer = new Timing.Timer(17);
 
     private double feederOnTime = 3;
     private double feederOnTime_2 = 4;
@@ -115,8 +115,35 @@ public class LoadingSideAutoRed extends LinearOpMode {
                                 .waitSeconds(feederOnTime)
                                 .stopAndAdd(() -> intakeSubsystem.stopIntake())
                                 .stopAndAdd(() -> feederSubsystem.stopIndexer()) // stop shooting
+                                // region block 1
+
+                                .splineToLinearHeading(LOADING_FLOWER_APPROACH_POSE, TO_BOTTOM)
+                                .stopAndAdd(() -> depollenaterSubsystem.DepollenaterDown())
+                                .waitSeconds(0.3)
+                                .stopAndAdd(() -> intakeSubsystem.runIntakeForward()) // turn on right intake
+                                .splineToLinearHeading(LOADING_FLOWER_POSE, TO_BOTTOM) // Depollinater down
+                                .waitSeconds(2)
+                                .stopAndAdd(() -> intakeSubsystem.stopIntake()) // turn off intake
+
+                                // endregion
+
+                                // region block 2
+                                .setTangent(TO_TOP)
+                                .splineToLinearHeading(LOADING_FLOWER_APPROACH_POSE, TO_BOTTOM)
+                                .stopAndAdd(() -> depollenaterSubsystem.depollenaterUp())
+                                .waitSeconds(0.3)
+                                .setTangent(TO_RIGHT)
+                                .splineToLinearHeading(LOADING_SHOOT_POSE, TO_BOTTOM) // depolinator up
+                                .stopAndAdd(() -> intakeSubsystem.runIntakeForward())
+                                .stopAndAdd(() -> feederSubsystem.runIndexerForward()) // shooter
+                                .waitSeconds(feederOnTime_2)
+                                .stopAndAdd(() -> intakeSubsystem.stopIntake())
+                                .stopAndAdd(() -> feederSubsystem.stopIndexer()) // stop shooter
+                                // endregion
                                 .build()
                 );
+                beginPose = LOADING_SHOOT_POSE;
+
                 cameraFlag = true;
             } else {
                 Actions.runBlocking(
@@ -132,42 +159,10 @@ public class LoadingSideAutoRed extends LinearOpMode {
             }
         }
 
-//// 2. Exit as soon as tag is seen OR 5s passes
-//        Actions.runBlocking(
-//                new RaceAction(
-//                        drive.actionBuilder(beginPose).waitSeconds(10).build()
-//                    //    new WaitForAprilTagAction(cameraTrackingSubsystems, Alliance.RED)
-//                )
-//        );
+
         Actions.runBlocking(
             drive.actionBuilder(beginPose)
-                // region block 1
 
-
-
-                .splineToLinearHeading(LOADING_FLOWER_APPROACH_POSE, TO_BOTTOM)
-                .stopAndAdd(() -> depollenaterSubsystem.DepollenaterDown())
-                .waitSeconds(0.3)
-                .stopAndAdd(() -> intakeSubsystem.runIntakeForward()) // turn on right intake
-                .splineToLinearHeading(LOADING_FLOWER_POSE, TO_BOTTOM) // Depollinater down
-                .waitSeconds(2)
-                .stopAndAdd(() -> intakeSubsystem.stopIntake()) // turn off intake
-
-                // endregion
-
-                // region block 2
-                    .setTangent(TO_TOP)
-                    .splineToLinearHeading(LOADING_FLOWER_APPROACH_POSE, TO_BOTTOM)
-                    .stopAndAdd(() -> depollenaterSubsystem.depollenaterUp())
-                    .waitSeconds(0.3)
-                    .setTangent(TO_RIGHT)
-                    .splineToLinearHeading(LOADING_SHOOT_POSE, TO_BOTTOM) // depolinator up
-                    .stopAndAdd(() -> intakeSubsystem.runIntakeForward())
-                    .stopAndAdd(() -> feederSubsystem.runIndexerForward()) // shooter
-                    .waitSeconds(feederOnTime_2)
-                    .stopAndAdd(() -> intakeSubsystem.stopIntake())
-                    .stopAndAdd(() -> feederSubsystem.stopIndexer()) // stop shooter
-                // endregion
 
                     // region block 3
                     .setTangent(TO_TOP)

@@ -29,6 +29,8 @@ public class Lights {
 
     PrismAnimations.Solid blue = new PrismAnimations.Solid(Color.BLUE);
     PrismAnimations.Solid red = new PrismAnimations.Solid(Color.RED);
+    PrismAnimations.Solid yellow = new PrismAnimations.Solid(Color.YELLOW);
+    PrismAnimations.Solid purple = new PrismAnimations.Solid(Color.PURPLE);
     PrismAnimations.RainbowSnakes looseScrewsGreen = new PrismAnimations.RainbowSnakes();
     PrismAnimations.Sparkle sparkle = new PrismAnimations.Sparkle();
     PrismAnimations.Pulse pulse = new PrismAnimations.Pulse();
@@ -51,6 +53,14 @@ public class Lights {
         red.setStartIndex(0);
         red.setStopIndex(35);
 
+        yellow.setBrightness(50);
+        yellow.setStartIndex(0);
+        yellow.setStopIndex(35);
+
+        purple.setBrightness(50);
+        purple.setStartIndex(0);
+        purple.setStopIndex(35);
+
         looseScrewsGreen.setNumberOfSnakes(2);
         looseScrewsGreen.setSnakeLength(3);
         looseScrewsGreen.setSpacingBetween(6);
@@ -64,7 +74,7 @@ public class Lights {
         sparkle.setSecondaryColor(Color.TRANSPARENT);
         sparkle.setSparkleProbability(10);
 
-        pulse.setPrimaryColor(Color.GREEN);
+        pulse.setPrimaryColor(0,150,0);
         pulse.setSecondaryColor(Color.TRANSPARENT);
         pulse.setPeriod(550);
 
@@ -73,7 +83,7 @@ public class Lights {
         droidScan.setDroidScanStyle(PrismAnimations.DroidScan.DroidScanStyle.BACK_TAIL);
         droidScan.setEyeWidth(5);
         droidScan.setTrailWidth(5);
-        droidScan.setSpeed(0.7F);
+        droidScan.setSpeed(1F);
 
 
         snakes.setColors(new Color(11, 125, 95));
@@ -109,9 +119,10 @@ public class Lights {
     public void looseScrewsGreen() {
         prism.clearAllAnimations();
         prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0,looseScrewsGreen);
-        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_2,sparkle);
         prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_1,pulse);
-        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_3,droidScan);
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_2,droidScan);
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_3,sparkle);
+
     }
 
     public void blueAliance() {
@@ -124,6 +135,15 @@ public class Lights {
         prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0,red);
     }
 
+    public void purpleLight() {
+        prism.clearAllAnimations();
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0,purple);
+    }
+
+    public void yellowLight() {
+        prism.clearAllAnimations();
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0,yellow);
+    }
 
 
 
