@@ -73,10 +73,12 @@ public class Lights {
         sparkle.setPrimaryColor(Color.WHITE);
         sparkle.setSecondaryColor(Color.TRANSPARENT);
         sparkle.setSparkleProbability(10);
+        sparkle.setBrightness(100);
 
         pulse.setPrimaryColor(0,150,0);
         pulse.setSecondaryColor(Color.TRANSPARENT);
         pulse.setPeriod(550);
+
 
         droidScan.setPrimaryColor(Color.CYAN);
         droidScan.setSecondaryColor(Color.TRANSPARENT);
@@ -122,7 +124,6 @@ public class Lights {
         prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_1,pulse);
         prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_2,droidScan);
         prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_3,sparkle);
-
     }
 
     public void blueAliance() {
